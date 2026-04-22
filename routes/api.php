@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Route;
     return $request->user();
 })->middleware('auth:sanctum'); */
 
-Route::get('/users', [UserController::class, 'index']);
-Route::post('/users', [UserController::class, 'store']);
-Route::delete('/users/{id}', [UserController::class, 'destroy']);
-Route::put('/users/{id}', [UserController::class, 'update']);
+Route::controller(UserController::class)->group(function () {
+    Route::get('/users', 'index');        // static route
+    Route::post('/users', 'store');       // static route
+    Route::delete('/users/{id}', 'destroy'); // dynamic
+    Route::put('/users/{id}', 'update');     // dynamic
+});
