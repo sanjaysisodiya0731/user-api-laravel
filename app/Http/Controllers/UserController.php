@@ -14,7 +14,7 @@ class UserController extends Controller
     public function index()
     {
         try{
-            $users = User::all();
+            $users = User::paginate(10);
             return response()->json([
                 'status' => 'success',
                 'message' => 'Users list get successfully',
